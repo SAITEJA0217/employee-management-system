@@ -1,0 +1,12 @@
+app/                    Next.js pages, layout, styles and API routes
+app/api/employees/      Employee list/create API
+app/api/employees/[id]/ Employee update/delete API
+components/             Dashboard and employee form UI
+lib/db.ts               SQLite connection, schema and seed data
+lib/employees.ts        Employee data-access functions
+lib/validation.ts       Zod validation schema
+lib/types.ts            Shared TypeScript types
+tests/                  Automated validation tests
+docs/                   Assessment submission notes
+README.md               Setup, features, API, Git workflow and evidence guide
+CONTRIBUTING.md         Contribution and PR expectations

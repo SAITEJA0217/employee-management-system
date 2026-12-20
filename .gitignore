@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+
+# local environment
+.env
+.env.*
+!.env.example
+
+# SQLite runtime data
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# tooling
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
