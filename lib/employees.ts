@@ -53,3 +53,21 @@ export function getEmployeeStats() {
   rows.forEach((row) => { counts[row.status] = row.count; });
   return { total: counts.Active + counts["On Leave"] + counts.Inactive, ...counts };
 }
+
+export function getDepartmentStats() {
+  const rows = db.prepare(`
+    SELECT
+      department,
+      COUNT(*) AS total,
+      SUM(CASE WHEN status = 'Active' THEN 1 ELSE 0 END) AS active
+    FROM employees
+    GROUP BY department
+    ORDER BY department ASC
+  `).all() as {
+    department: string;
+    total: number;
+    active: number;
+  }[];
+
+  return rows;
+}

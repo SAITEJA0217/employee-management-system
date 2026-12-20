@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createEmployee, getEmployeeStats, listEmployees } from "@/lib/employees";
+import {
+  createEmployee,
+  getEmployeeStats,
+  getDepartmentStats,
+  listEmployees,
+} from "@/lib/employees";
 import { employeeSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
 export function GET(request: NextRequest) {
   const search = request.nextUrl.searchParams.get("search") ?? "";
-  return NextResponse.json({ employees: listEmployees(search), stats: getEmployeeStats() });
+  return NextResponse.json({
+    employees: listEmployees(search),
+    stats: getEmployeeStats(),
+    departments: getDepartmentStats(),
+  });
 }
 
 export async function POST(request: NextRequest) {

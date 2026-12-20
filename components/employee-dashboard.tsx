@@ -4,6 +4,11 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import type { Employee } from "@/lib/types";
 
 type Stats = { total: number; Active: number; "On Leave": number; Inactive: number };
+type DepartmentStat = {
+  department: string;
+  total: number;
+  active: number;
+};
 type FormState = { firstName: string; lastName: string; email: string; department: string; jobTitle: string; status: Employee["status"]; joinedAt: string };
 const emptyForm: FormState = { firstName: "", lastName: "", email: "", department: "Engineering", jobTitle: "", status: "Active", joinedAt: new Date().toISOString().slice(0, 10) };
 
@@ -13,6 +18,8 @@ function formatDate(value: string) { return new Date(`${value}T00:00:00`).toLoca
 export default function EmployeeDashboard() {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [stats, setStats] = useState<Stats>({ total: 0, Active: 0, "On Leave": 0, Inactive: 0 });
+  const [departments, setDepartments] = useState<DepartmentStat[]>([]);
+  const [departmentFilter, setDepartmentFilter] = useState("All departments");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All statuses");
   const [loading, setLoading] = useState(true);
@@ -31,6 +38,7 @@ export default function EmployeeDashboard() {
       if (!response.ok) throw new Error(data.error || "Unable to load employees.");
       setEmployees(data.employees);
       setStats(data.stats);
+      setDepartments(data.departments ?? []);
       setError("");
     } catch (err) { setError(err instanceof Error ? err.message : "Something went wrong."); }
     finally { setLoading(false); }
@@ -38,7 +46,19 @@ export default function EmployeeDashboard() {
 
   useEffect(() => { const timer = window.setTimeout(() => void loadEmployees(), 180); return () => window.clearTimeout(timer); }, [loadEmployees]);
 
-  const visibleEmployees = useMemo(() => statusFilter === "All statuses" ? employees : employees.filter((employee) => employee.status === statusFilter), [employees, statusFilter]);
+  const visibleEmployees = useMemo(() => {
+    return employees.filter((employee) => {
+      const matchesStatus =
+        statusFilter === "All statuses" ||
+        employee.status === statusFilter;
+
+      const matchesDepartment =
+        departmentFilter === "All departments" ||
+        employee.department === departmentFilter;
+
+      return matchesStatus && matchesDepartment;
+    });
+  }, [employees, statusFilter, departmentFilter]);
   function openCreate() { setEditing(null); setForm(emptyForm); setModalOpen(true); }
   function openEdit(employee: Employee) {
     setEditing(employee);
@@ -88,8 +108,63 @@ export default function EmployeeDashboard() {
           <StatCard label="On leave" value={stats["On Leave"]} note="Temporarily away" icon="◷" tone="amber" />
           <StatCard label="Inactive" value={stats.Inactive} note="Not currently active" icon="–" tone="gray" />
         </section>
+        <section className="department-section">
+          <div className="department-heading">
+            <div>
+              <div className="eyebrow">ORGANIZATION</div>
+              <h2>Department overview</h2>
+              <p>Employee distribution across departments.</p>
+            </div>
+            <span className="department-count">
+              {departments.length} departments
+            </span>
+          </div>
+
+          <div className="department-grid">
+            {departments.map((department) => (
+              <button
+                type="button"
+                key={department.department}
+                className={`department-card ${
+                  departmentFilter === department.department ? "selected" : ""
+                }`}
+                onClick={() =>
+                  setDepartmentFilter(
+                    departmentFilter === department.department
+                      ? "All departments"
+                      : department.department
+                  )
+                }
+              >
+                <div className="department-card-top">
+                  <span className="department-icon">▦</span>
+                  <span className="department-arrow">↗</span>
+                </div>
+                <strong>{department.department}</strong>
+                <div className="department-metrics">
+                  <span>{department.total} employees</span>
+                  <span>{department.active} active</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
         <section className="table-card">
-          <div className="table-heading"><div><h2>All employees</h2><p>View and manage employee records</p></div><div className="table-tools"><label className="search-box"><span>⌕</span><input aria-label="Search employees" placeholder="Search employees..." value={search} onChange={(event) => setSearch(event.target.value)} /></label><select aria-label="Filter by status" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option>All statuses</option><option>Active</option><option>On Leave</option><option>Inactive</option></select></div></div>
+          <div className="table-heading"><div><h2>All employees</h2><p>View and manage employee records</p></div><div className="table-tools"><label className="search-box"><span>⌕</span><input aria-label="Search employees" placeholder="Search employees..." value={search} onChange={(event) => setSearch(event.target.value)} /></label><select aria-label="Filter by status" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option>All statuses</option><option>Active</option><option>On Leave</option><option>Inactive</option></select><select
+  aria-label="Filter by department"
+  value={departmentFilter}
+  onChange={(event) => setDepartmentFilter(event.target.value)}
+>
+  <option value="All departments">All departments</option>
+  {departments.map((department) => (
+    <option
+      key={department.department}
+      value={department.department}
+    >
+      {department.department}
+    </option>
+  ))}
+</select></div></div>
           {notice && <div className="notice" role="status">{notice}<button onClick={() => setNotice("")} aria-label="Dismiss notice">×</button></div>}
           {error && <div className="error-banner" role="alert">{error}</div>}
           <div className="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>JOB TITLE</th><th>STATUS</th><th>JOINED</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>
