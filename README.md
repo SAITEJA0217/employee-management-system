@@ -161,25 +161,7 @@ git push origin --delete feature/<branch-name>
 git fetch --prune
 ```
 
-## Screenshot Gallery (`evidence/`)
 
-Capture and store genuine screenshots in the [`evidence/`](evidence/README.md) directory (do not commit private or sensitive data):
-
-| # | File | Description |
-|---|---|---|
-| 1 | `evidence/01-github-homepage.png` | GitHub repository homepage |
-| 2 | `evidence/02-git-commit-history.png` | Terminal showing `git log --oneline --graph --all` |
-| 3 | `evidence/03-pr-1-merged.png` | Pull Request #1 showing merged status |
-| 4 | `evidence/04-pr-2-merged.png` | Pull Request #2 showing merged status |
-| 5 | `evidence/05-pr-3-merged.png` | Pull Request #3 showing merged status (after merge) |
-| 6 | `evidence/06-peopledesk-dashboard.png` | PeopleDesk main dashboard |
-| 7 | `evidence/07-department-overview.png` | Department overview cards |
-| 8 | `evidence/08-department-filtering.png` | Filtered employee table by department |
-| 9 | `evidence/09-employee-crud.png` | Employee add/edit/delete workflow |
-| 10 | `evidence/10-validation-tests.png` | Vitest validation test results |
-| 11 | `evidence/11-lint-and-typecheck.png` | ESLint and TypeScript typecheck results |
-| 12 | `evidence/12-production-build.png` | Next.js production build output |
-| 13 | `evidence/13-clean-git-status.png` | Final clean `git status` on `main` |
 
 ## Limitations
 
