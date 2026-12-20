@@ -4,32 +4,64 @@
 Git-Based Employee Management System — Version Control and Team Collaboration
 
 ## Repository URL
-Add the public GitHub repository URL after creating and verifying it.
+https://github.com/SAITEJA0217/employee-management-system
 
-## Pull Request URL
-Add the actual merged Pull Request URL after it has been reviewed and merged into `main`.
+## Merged Pull Request URLs
 
-## Work completed
+**Pull Request #1 – Employee Validation**
+
+https://github.com/SAITEJA0217/employee-management-system/pull/1
+
+Status: Successfully merged into `main`.
+
+**Pull Request #2 – Department Management**
+
+https://github.com/SAITEJA0217/employee-management-system/pull/2
+
+Status: Successfully merged into `main`.
+
+## Work Completed
+
 - Built a Next.js App Router dashboard using TypeScript.
-- Implemented employee create, read, update and delete operations.
-- Added SQLite persistence and sample data.
-- Added API-level validation and duplicate-email handling.
-- Added automated validation tests and a documented manual test plan.
-- Documented setup, commands, branches and evidence requirements in README.md.
+- Implemented employee Create, Read, Update and Delete operations.
+- Added SQLite database persistence and sample employee data.
+- Implemented API-level validation using Zod.
+- Added duplicate-email handling.
+- Created automated employee validation tests.
+- Added department-wise employee statistics and interactive filtering.
+- Implemented combined department and employee status filtering.
+- Created meaningful Git commits and separate feature branches.
+- Created and successfully merged two GitHub Pull Requests.
+- Updated README.md with project setup, commands, branches and evidence requirements.
 
-## Checks
-Record actual results after running the commands:
+## Verification Results
 
 | Check | Command | Result |
 |---|---|---|
-| TypeScript | `npm run typecheck` | Pending local run |
-| Unit tests | `npm test` | Pending local run |
-| Lint | `npm run lint` | Pending local run |
-| Production build | `npm run build` | Pending local run |
-| CRUD manual checks | See README checklist | Pending local run |
+| TypeScript | `npm run typecheck` | Passed |
+| Unit tests | `npm test` | Passed – 10 tests |
+| Lint | `npm run lint` | Passed |
+| Production build | `npm run build` | Passed |
+| CRUD manual checks | README manual test checklist | Previously verified working |
 
-## Git and GitHub evidence
-Add genuine screenshots showing feature branches, meaningful commit history, the Pull Request and its merged state. Do not state that a PR was merged until the GitHub page confirms it.
+## Git and GitHub Evidence
+
+The project includes:
+- Public GitHub repository.
+- Meaningful commit history.
+- Initial project commit.
+- Employee validation feature branch.
+- Department management feature branch.
+- Two successfully merged Pull Requests.
+- Git synchronization and clean working tree after feature merges.
+
+Genuine screenshots of the repository, branches, commit history, Pull Requests and application functionality should be included in the final evidence folder.
 
 ## Limitations
-This is a local learning project and does not include authentication or production HR security controls. Sample data is fictional. The evaluator should review the source and documentation; the academy page states that it does not automatically fetch or execute submissions.
+
+- This is a local learning project.
+- Authentication and production-grade HR security controls are not included.
+- Sample employee records are fictional.
+- The evaluator should review the source code and project documentation.
+- According to the academy assessment notes, the academy page does not automatically fetch or execute project submissions.
+
